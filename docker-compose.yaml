@@ -1,0 +1,20 @@
+services:
+   athena:
+    container_name: athena
+    image: ${DOCKER_IMAGE_TAG}
+    restart: always
+    healthcheck:
+      disable: true
+    networks:
+      - matrix-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.athena.rule=Host(`athena.matrix-net.tech`)" # 替换为你的域名
+      - "traefik.http.routers.athena.entrypoints=websecure"
+      - "traefik.http.routers.athena.service=athena"
+      - "traefik.http.routers.athena.tls.certresolver=aliyunresolver"
+      - "traefik.http.services.athena.loadbalancer.server.port=3000"
+
+networks:
+  matrix-network:
+    external: true
